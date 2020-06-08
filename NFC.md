@@ -1,8 +1,8 @@
 1. 리액트 네이티브 NFC 모듈 사용법
--https://velog.io/@max9106/React-Native-NFC-%EC%82%AC%EC%9A%A9
--https://coding-dahee.tistory.com/127
--https://developer.aliyun.com/mirror/npm/package/react-native-rfid-nfc-scanner
--(react-native-nfc-manager) 공식 깃헙 Readme (이게 제일 나은듯)
+- https://velog.io/@max9106/React-Native-NFC-%EC%82%AC%EC%9A%A9
+- https://coding-dahee.tistory.com/127
+- https://developer.aliyun.com/mirror/npm/package/react-native-rfid-nfc-scanner
+- (react-native-nfc-manager) 공식 깃헙 Readme (이게 제일 나은듯)
  https://github.com/whitedogg13/react-native-nfc-manager#readme
 
 2. 안드로이드 메니피스트 하드웨어 사용권한 설정
