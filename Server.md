@@ -7,6 +7,8 @@ nginx는 apache2보다 가벼운 점이 있다. 가볍다기에 먼저 해보았
 * `sudo service sginx start ` 
 
 * `ifconfig`
+***
+
  내 아이피 번호(192.168.1.49)를 라즈베리 브라우저에서 접속
 Welcome to nginx! 라는 문구가 뜨면서 접속 성공이 보임.
 
