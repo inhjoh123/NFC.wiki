@@ -6,8 +6,8 @@
  https://github.com/whitedogg13/react-native-nfc-manager#readme
 
 2. 안드로이드 메니피스트 하드웨어 사용권한 설정
-(uses-permission  vs  uses-feature 비교)
-https://m.blog.naver.com/PostView.nhn?blogId=zoomen1004&logNo=220040951041&proxyReferer=https:%2F%2Fwww.google.com%2F
+ (uses-permission  vs  uses-feature 비교)
+ https://m.blog.naver.com/PostView.nhn?blogId=zoomen1004&logNo=220040951041&proxyReferer=https:%2F%2Fwww.google.com%2F
 
 3. 싱글쓰레드 인 자바스크립트에 필수적인 비동기 구현과 비동기 응답에 대한 처리
 (setTimeout -> callback -> promise -> async, await)
