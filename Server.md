@@ -1,4 +1,4 @@
-### 라즈베리파이에서 서버 다운로드, 열기 (nginx, apache2) 
+### 라즈베리파이에서 서버 다운로드, 열기 (nginx)
 nginx는 apache2보다 가벼운 점이 있다. 가볍다기에 먼저 해보았다.
 
 * `sudo apt-get update` 
@@ -13,7 +13,7 @@ nginx는 apache2보다 가벼운 점이 있다. 가볍다기에 먼저 해보았
 Welcome to nginx! 라는 문구가 뜨면서 접속 성공이 보임.
 아래 이어서,
 
-### 포트포워딩
+
 * `ip route`
 ***
 
