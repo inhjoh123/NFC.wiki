@@ -14,7 +14,8 @@ google play store에 publishing하기위해서는 signing 작업이 필요하다
 `cd 프로젝트명`   
 `cd android`   
 `./gradlew bundleRelease`   
-실행 시 프로젝트명\android\app\build\outputs\bundle\release 디렉토리에 .abb 파일을 확인 할 수 있다.
+실행 시 프로젝트명\android\app\build\outputs\bundle\release   
+디렉토리에서 .abb 파일을 확인 할 수 있다.
 ## .aab => .apks => .apk   
 bundletool-all-0.xx.0.jar를 사이트에서 다운로드하고 경로를 기억해 둔다.   
 android/app/src/main 디렉토리에 assets폴더가 없다면 생성   
