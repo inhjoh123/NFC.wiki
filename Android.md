@@ -28,5 +28,5 @@ Cf)코드를 약간 변경하고 gradlew assembleRelease 명령어 실행시
 프로젝트명\android\app\build\outputs\apk\release 디렉토리에 .apk 파일이 바로 생성된것을 딱 한번 확인해봤다.   
 그러나 안드로이드 폰에서 앱 설치 실행시 제대로 동작하지 않아 코드를 보존하지 않았다.   
 어떤 조건에서 .apk파일이 바로 생성되는지 assembleRelease도 다시 찾아보고 있다.   
-aab 이후 assembleRelease는 에러 아마 디렉토리나 파일들 겹치는게 생겨서 그럴수도 gradlew clean 필요   
-또는 bundletool 방식이 잘못된건지 더 찾아볼 생각 
+aab 이후 assembleRelease는 에러 아마 디렉토리나 파일들 겹치는게 생겨서 그럴수도 있어서   
+gradlew clean 필요할 것 같다. 또는 bundletool 방식이 잘못된건지 더 찾아볼 생각이다. 
