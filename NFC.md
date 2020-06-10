@@ -274,7 +274,7 @@ _onTagDiscovered = tag => {
 
 ### 5.
 - 테스트 상황
-####테스트 1 : Nfc module test/0610.md
+#### <a href="https://github.com/inhjoh123/NFC/blob/master/Nfc%20module%20test/0610.md">테스트 1</a>
        Ndef 포맷의 Message로 변환하는것 까진 완료.<br/>
        하지만 requestNdefWrite()메서드를  사용해보지 않아서 제대로 작성된건진 확인 안됨.<br/>
        모듈오면 테스트
