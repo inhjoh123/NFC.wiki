@@ -23,6 +23,8 @@ https://dlevelb.tistory.com/1142
 ### 5. cli로 프로젝트 시작시 apk 빌드 방법
  https://webisfree.com/2018-09-17/react-native-standalone-%EB%B0%A9%EB%B2%95%EC%9C%BC%EB%A1%9C-apk-%EB%A7%8C%EB%93%A4%EA%B8%B0
 
+### 6. cli로 프로젝트 작업시, 스마트폰 디바이스에서 직접 테스트 하는 방법
+https://m.blog.naver.com/PostView.nhn?blogId=sejin7307&logNo=220653591304&proxyReferer=https:%2F%2Fwww.google.com%2F
 
 # NFC 모듈 및 사용법
 
@@ -272,19 +274,9 @@ _onTagDiscovered = tag => {
 
 ### 5.
 - 현시점에서 테스트 해볼 수 있는 사항들
-
-
-	2번에서 미리 인증키를 서버로부터 받아서 보관하고 있다는 가정하에
-	
-	키값(string)을 미리 지정.
-
-	3~5번 실행. 어플상에선, string을 Ndef포맷으로 작성하는 과정 까지만 진행하면 된다.
-
-	전달하는 과정을 생략하고, 그냥 어플 내에서 디코딩을 실행,
-
-	이후에 화면에 출력해볼것.
-
-
+       Ndef 포맷의 Message로 변환하는것 까진 완료.<br/>
+       하지만 requestNdefWrite()메서드를  사용해보지 않아서 제대로 작성된건진 확인 안됨.<br/>
+       모듈오면 테스트
 
 - 이후에 할 것.
 	
