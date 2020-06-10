@@ -1,19 +1,20 @@
 ### 라즈베리파이에서 서버 다운로드,실행해보기 (nginx)
 nginx는 apache2보다 가벼운 점이 있다. 가볍다기에 먼저 해보았다.
 
-* `sudo apt-get update` 
-* `sudo apt-get upgrade` 
-* `sudo apt-get install nginx ` 
-* `sudo service sginx start ` 
+```
+ sudo apt-get update
+ sudo apt-get upgrade
+ sudo apt-get install nginx  
+ sudo service sginx start 
 
-* `ifconfig`
-
+ ifconfig
+```
  내 아이피 번호(192.168.1.49)를 라즈베리 브라우저에서 접속
 Welcome to nginx! 라는 문구가 뜨면서 접속 성공이 보임.
 
-
-* `ip route`
-
+```
+ ip route
+```
 명령어 실행 , 게이트웨이 확인하는것임
 내 화면에서 뜬 것은 192.168.1.1 웹에서 접속 할 수 있음.
 공유기의 아이디로 모를 뿐 더러 비밀번호도 모르니까..접속 불가! 
@@ -25,49 +26,49 @@ apache2로 해보기로 했다,,,
 순서 : apache2설치 > php7설치 > MariaDB설치 >  phpMyAdmin 설치
 
 설치해본결과 MariaDB나 Mysql이나 비슷해보였다
-
-* `sudo apt-get install apache2 php php-gd mariadb-client-10.0 mariadb-server-10.0 php-mysql phpmyadmin`
-
+```
+sudo apt-get install apache2 php php-gd mariadb-client-10.0 mariadb-server-10.0 php-mysql phpmyadmin
+```
 확인을 눌러준다. 다시 블라블라
 
 비밀번호는 본인이 설정
 
 라즈베리 브라우저에서 http::/ip주소 or http://localhost 하면 apache2 Debian Dafault Page 라고 나온다. apache2연결 성공!
-
-* `sudo nano /var/www/html/phpinfo.php`
-
+```
+ sudo nano /var/www/html/phpinfo.php
+```
 뒤에 붙는 파일이름은 상관없고, 형식만 php로 끝나면 됨.
 실행한 다음 화면 안에 아래와 같은 글을 쓰고 저장!
 
-***
+```
 
-*  `<?php`
-*       `phpinfo();`
-*  `?>`
+ <?php
+      phpinfo();
+ ?>
 
-***
+```
 완료한 다음 브라우저창에 http://ip주소/phpinfo.php를 검색
 
 하지만......파일이열렸다 엥??? 잘못된것을 알았다.
 
 php 버전 확인
-* `php -v`
-
+```
+ php -v
+```
 아까 php7을 받았으니 php7.3.~~머시기머시기가 나온다.
 
 오류가 나서 다시 apache2 삭제.... 그냥삭제로는 안사라ㅈㅣ니 오나전히 지워줘야함
+```
+sudo service apache2 stop
 
-* `sudo service apache2 stop`
+sudo apt-get remove apache2
 
-* `sudo apt-get remove apache2`
+sudo apt-get autoremove --purge
 
-* `sudo apt-get autoremove --purge`
+whereis apache2
+```
 
-다 지웠다 하지만 whereis apacheg2하면..^^...
-
-* `whereis apache2`
-
-경로가 나온ㄷ.ㅏ.....왜 ㅇ...왜안지워진거야!!!!경로를 찾아가서 지우준다...
+경로에 추가로 나오게 될 경우, 경로로 가서 지워준다.
 
 * `sudo rm -rf /etc~ (경로) / apache2` 
 
