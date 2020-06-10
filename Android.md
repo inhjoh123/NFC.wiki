@@ -1,4 +1,4 @@
-### 라즈베리파이-앱 소켓통신   
+
 
 
 ### Win10+React-Native CLI+AndroidStudio   
