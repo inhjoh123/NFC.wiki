@@ -19,10 +19,11 @@ google play store에 publishing하기위해서는 signing 작업이 필요하다
 ## .aab => .apks => .apk   
 bundletool-all-0.xx.0.jar를 사이트에서 다운로드하고 경로를 기억해 둔다.   
 android/app/src/main 디렉토리에 assets폴더가 없다면 생성   
+```
 `react-native bundle --platform android --dev false --entry-file index.android.js \--bundle-output android/app/src/main/assets/index.android.bundle \--assets-dest android/app/src/main/res/`  
-***
- 
+     
 `Java -jar "bundletool-all-0.15.0.jar 디렉토리" build-apks --bundle="app-release.aab 디렉토리" --output=적당한파일명.apks --mode=universal`   
+```
 지정한 디렉토리에 apks파일이 생성되면 이름바꾸기를 이용하여 .zip파일로 만들고   
 이를 unzip 하면 .apk파일이 생성된 것을 확인 할 수 있다.   
 apk파일을 안드로이드폰에 옮겨 설치하고 실행하여 동작을 확인했다.
