@@ -1,27 +1,23 @@
 * ### 파이썬 flask 설치 및 접속 테스트   
-   $python --version
+   $python --version   파이썬 버전 확인하고
 
-파이썬 2에서는 virtualenv라는 외부 패키지를 사용해서 가상 환경을 구성했었는데, 파이썬 3.3 부터는 venv 모듈이 내장되기 때문에 별도 패키지 설치없이 파이썬만 설치되어 있으면 바로 가상 환경 구성이 가능하게 되었습니다.
+파이썬 2에서는 virtualenv라는 외부 패키지를 사용해서 가상 환경을 구성했었는데, 파이썬 3.3 부터는 venv 모듈이 내장되기 때문에 별도 패키지 설치없이 파이썬만 설치되어 있으면 바로 가상 환경 구성 가능
 
-cd 생성한 프로젝트 디렉터리
-$python -m venv .venv
-$ ls 
-.venv
-
+````cd 생성한 프로젝트 디렉터리
 $python3 -m venv .venv
 $ls -al
-
+.venv 확인하고
 $ . .venv/bin/activate
-
 (.venv) pi@raspberrypi:~/flask0610 $
 $pip3 install flask
 (.venv) pi@raspberrypi:~/flask0610 $ flask --version
 Python 3.7.3
 Flask 1.1.2
 Werkzeug 1.0.1
-
-
-from flask import Flask
+````
+확인 
+  
+````from flask import Flask
 app = Flask(__name__)
 
 @app.route('/')
@@ -29,15 +25,47 @@ def index():
         return 'Hello world'
 
 if __name__ == '__main__':
-        app.run(debug=True, host='0.0.0.0')   
-
-[결과](http://192.168.1.50:5000/)
-
-* ### 파이썬 Rest Server   
-
+        app.run(debug=True, host='0.0.0.0')
+````   
+라즈베리파이 ip주소:5000으로 Hello World 출력이 잘 되는지 확인    
 
 ***
+* ### 라즈베리파이에서 같은 네트워크 db서버에 접속해서 데이터 조회   
+````(.venv) pi@raspberrypi:~/flask0610 $ pip3 install PyMySQL
+$python3
+ pip3 install PyMySQL
+Looking in indexes: https://pypi.org/simple, https://www.piwheels.org/simple
+Collecting PyMySQL
+  Downloading https://files.pythonhosted.org/packages/ed/39/15045ae46f2a123019aa968dfcba0396c161c20f855f11dea6796bcaae95/PyMySQL-0.9.3-py2.py3-none-any.whl (47kB)
+    100% |████████████████████████████████| 51kB 195kB/s
+Installing collected packages: PyMySQL
+Successfully installed PyMySQL-0.9.3
 
+(.venv) pi@raspberrypi:~/flask0610 $ python3
+Python 3.7.3 (default, Dec 20 2019, 18:57:59)
+[GCC 8.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import pymysql
+>>>
+>>> db = pymysql.connect(host='192.168.1.48', port=3306, user='suhyun', passwd='000000', db='test', charset='utf8')
+>>> db
+<pymysql.connections.Connection object at 0x7644ced0>
+
+>>> cursor = db.cursor()
+>>> sql="select * from test.person"
+>>> cursor.execute(sql)
+1
+>>> result = cursor.fetchall()
+>>> db.close()
+>>> print(result)
+((1, ' 수현 ', 26),)
+>>>
+````
+***
+
+
+* ### 파이썬 Rest Server   
+   
 * [유용한](https://m.blog.naver.com/PostView.nhn?blogId=cosmosjs&logNo=221339215946&proxyReferer=https:%2F%2Fwww.google.com%2F)
 * Port forwarding:   
 [정의 & 기능](https://ko.wizcase.com/blog/%ED%8F%AC%ED%8A%B8-%ED%8F%AC%EC%9B%8C%EB%94%A9-%EC%A0%95%EC%9D%98-%EA%B8%B0%EB%8A%A5/)   
