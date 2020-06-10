@@ -61,7 +61,7 @@ select user, host, password from user; //잘 들어갔는지 확인
 파일안에서 bind-address = 127.0.0.1 주석처리 한 후, 방화벽 설정
 
 ```javascript
-sudo iptables -A INPUT -p tcp --dport 3306 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 3306 -j ACCEPT //3306은 기본 포트
 sudo iptables -A OUTPUT -p tcp --dport 3306 -j ACCEPT
 sudo iptables-save 
 //방화벽 설정
