@@ -83,6 +83,9 @@ sudo service mysql restart //변경 후 다시 시작
 세션열기하면 실행됨
 
 
+#참고
+센서 등 값을 데이터베이스에 저장하는 방법 : https://stackoverrun.com/ko/q/12535311
+
 
 
 
