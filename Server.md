@@ -1,20 +1,20 @@
 # 라즈베리파이에서 서버 다운로드,실행해보기 (apache2)
 
 순서 : apache2설치 > php7설치 > MariaDB설치 >  phpMyAdmin 설치
-```
+```javascript
 sudo apt-get install apache2 php php-gd mariadb-client-10.0 mariadb-server-10.0 php-mysql phpmyadmin
 ```
 
 비밀번호는 본인이 설정
 
 라즈베리 브라우저에서 http::/ip주소 or http://localhost 하면 apache2 Debian Dafault Page 라고 나온다. apache2연결 성공!
-```
+```javascript
  sudo nano /var/www/html/phpinfo.index
 ```
 뒤에 붙는 파일이름은 상관없고, 형식만 php로 끝나면 됨.
 실행한 다음 화면 안에 아래와 같은 글을 쓰고 저장!
 
-```
+```javascript
 
  <?php
       phpinfo();
@@ -27,7 +27,7 @@ sudo apt-get install apache2 php php-gd mariadb-client-10.0 mariadb-server-10.0 
 # 라즈베리파이 mariadb-mysql 사용하기
 
 ## mariadb 설치
-```
+```javascript
 sudo apt-get update
 
 apt-cache search mariadb //관련 패키지 검색
@@ -44,7 +44,7 @@ show databases; //database들 확인
 ## 계정 설정
 
 설치 중간에 root 비밀번호를 설정하는 창이 안나오면 root 비밀번호를 따로 설정할 수 있다.
-```
+```javascript
 use mysql; //mysql 접속, MariaDB(none) -> MariaDB [mysql] 로 바뀜
 
 select user, host, password from user; //정보확인. password칸이 비워져있다면 설정
@@ -60,7 +60,7 @@ select user, host, password from user; //잘 들어갔는지 확인
 
 파일안에서 bind-address = 127.0.0.1 주석처리 한 후, 방화벽 설정
 
-```
+```javascript
 sudo iptables -A INPUT -p tcp --dport 3306 -j ACCEPT
 sudo iptables -A OUTPUT -p tcp --dport 3306 -j ACCEPT
 sudo iptables-save 
@@ -69,7 +69,7 @@ sudo iptables-save
 
 다시 MariaDB접속 후 mysql에서 권한 설정
 
-```
+```javascript
 sudo mysql -u root //mysql 접속
 use mysql; //user 변경
 grant all privileges on *.* 'root'@'%' identified by '0000';
