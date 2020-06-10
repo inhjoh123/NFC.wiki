@@ -30,7 +30,7 @@ if __name__ == '__main__':
 라즈베리파이 ip주소:5000으로 Hello World 출력이 잘 되는지 확인    
 
 ***
-* ### 라즈베리파이에서 같은 네트워크 db서버에 접속해서 데이터 조회   
+* ### my 라즈베리파이에서 같은 네트워크 다른 라즈베리파이에 구축된 db서버에 접속해서 데이터 조회가능   
 ````(.venv) pi@raspberrypi:~/flask0610 $ pip3 install PyMySQL
 $python3
  pip3 install PyMySQL
