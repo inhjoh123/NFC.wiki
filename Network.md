@@ -1,4 +1,11 @@
-*  **[API란 무엇인가](https://velog.io/@za1013/API-%EC%84%9C%EB%B2%84%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C)**    
+*  **[API란 무엇인가](https://velog.io/@za1013/API-%EC%84%9C%EB%B2%84%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C)**  
+*  **[REST? RESTful?](https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)**  
+***
+
+
+* ### 파이썬 REST API Server    
+   
+***
 * ### 파이썬 flask 설치 및 접속 테스트   
    $python --version   파이썬 버전 확인하고
 
@@ -62,12 +69,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 ((1, ' 수현 ', 26),)
 >>>
 ````
-***
-
-
-* ### 파이썬 Rest Server    은 아직  
    
-***
 
 Cf.
 * [라즈베리파이-앱](https://m.blog.naver.com/PostView.nhn?blogId=cosmosjs&logNo=221339215946&proxyReferer=https:%2F%2Fwww.google.com%2F)   
