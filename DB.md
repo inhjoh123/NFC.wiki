@@ -91,11 +91,14 @@ sudo apt-get install nodejs -y
 
 node -v
 npm -v
+--------
 
 sudo npm install -g json-server //json 설치
 
 json-server db.json 
 // \{^_^} hi!/ 라는 메세지 뜨면 성공. . 아래에 나오는 포트로 접속.
+// 서버에 접속이되면 JSON Server 라며 창이뜨고 터미널에도 GET으로 표시가 된다.
+// 동시에 두개 띄우고싶다면 포트를 다르게 해서 띄울것.
 ```
 
 # 참고
