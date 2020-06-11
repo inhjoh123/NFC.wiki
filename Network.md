@@ -69,8 +69,6 @@ Type "help", "copyright", "credits" or "license" for more information.
 ((1, ' 수현 ', 26),)
 >>>
 ````
-   
-
 Cf.
 * [라즈베리파이-앱](https://m.blog.naver.com/PostView.nhn?blogId=cosmosjs&logNo=221339215946&proxyReferer=https:%2F%2Fwww.google.com%2F)   
 * [Port forwarding 이란](https://ko.wizcase.com/blog/%ED%8F%AC%ED%8A%B8-%ED%8F%AC%EC%9B%8C%EB%94%A9-%EC%A0%95%EC%9D%98-%EA%B8%B0%EB%8A%A5/)   
