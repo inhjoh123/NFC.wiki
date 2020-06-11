@@ -1,11 +1,11 @@
 *  **[API란 무엇인가](https://velog.io/@za1013/API-%EC%84%9C%EB%B2%84%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C)**  
 *  **[REST? RESTful?](https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)**  
    
-* **[**
+* **[URL? ULI?](https://rekt77.tistory.com/104?category=825845)**
     
 ***   
 * ### 파이썬 REST API Server       
-  * [REST API works on Smart Home Systems Built-in Raspberry Pi 2 (Android, Python-Flask)](https://www.youtube.com/watch?v=9b3He_e9JDU)     
+  * [   
 ***   
 
 * ### 파이썬 flask 설치 및 접속 테스트   
