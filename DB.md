@@ -91,6 +91,11 @@ sudo apt-get install nodejs -y
 
 node -v
 npm -v
+
+sudo npm install -g json-server //json 설치
+
+json-server db.json 
+// \{^_^} hi!/ 라는 메세지 뜨면 성공. . 아래에 나오는 포트로 접속.
 ```
 
 # 참고
