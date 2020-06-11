@@ -82,6 +82,16 @@ sudo service mysql restart //변경 후 다시 시작
 윈도우에서 heidi SQL 실행 . 새로운 세션을 만들고 ip, root계정 비밀번호 입력 후 저장.
 세션열기하면 실행됨
 
+# 라즈베리파이 REST 서버 구축
+```javascript
+//Nodejs 설치
+curl -sL https://deb.nodesource.com/setup_12.x | sudo -D bash - //12.x버전들 설치
+
+sudo apt-get install nodejs -y
+
+node -v
+npm -v
+```
 
 # 참고
 센서 등 값을 데이터베이스에 저장하는 방법 : https://stackoverrun.com/ko/q/12535311
