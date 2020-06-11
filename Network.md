@@ -5,7 +5,7 @@
     
 ***   
 * ### 파이썬 REST API Server       
-  * [Rest & Python On Raspberry Pi (Tutorial)]() 
+  * [REST API works on Smart Home Systems Built-in Raspberry Pi 2 (Android, Python-Flask)](https://www.youtube.com/watch?v=9b3He_e9JDU)     
 ***   
 
 * ### 파이썬 flask 설치 및 접속 테스트   
