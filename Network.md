@@ -1,11 +1,12 @@
 *  **[API란 무엇인가](https://velog.io/@za1013/API-%EC%84%9C%EB%B2%84%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C)**  
 *  **[REST? RESTful?](https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)**  
-***
-
-
-* ### 파이썬 REST API Server    
    
-***
+* **[ULR과 ULI의 차이?](https://rekt77.tistory.com/104?category=825845)**   
+    
+***   
+* ### 파이썬 REST API Server        
+***   
+
 * ### 파이썬 flask 설치 및 접속 테스트   
    $python --version   파이썬 버전 확인하고
 
