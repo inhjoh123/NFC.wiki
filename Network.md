@@ -4,7 +4,9 @@
 * **[URL? ULI?](https://rekt77.tistory.com/104?category=825845)**
     
 ***   
-* ### Flask REST API Server
+* ### Flask REST API Server   
+  * flask-apahce 연동을 위한 modwsgi설치   
+[mod_wsgi](https://kadak.tistory.com/entry/Flask-on-apache-via-modwsgi)
 ***   
 
 * ### 파이썬 flask 설치 및 접속 테스트   
