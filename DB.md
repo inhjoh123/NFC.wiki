@@ -87,12 +87,12 @@ sudo service mysql restart //변경 후 다시 시작
 //Nodejs 설치
 curl -sL https://deb.nodesource.com/setup_12.x | sudo -D bash - //12.x버전들 설치
 
-sudo apt-get install nodejs -y
-
+sudo apt-get install -y nodejs 
+//12버전이 정상적으로 설치되었는지 확인
 node -v
 npm -v
 --------
-
+`npm install express` // 웹 개발 프레임워크 설치
 sudo npm install -g json-server //json 설치
 
 json-server db.json 
@@ -101,9 +101,33 @@ json-server db.json
 // 동시에 두개 띄우고싶다면 포트를 다르게 해서 띄울것.
 ```
 
+Node.js의 대표적인 템플릿 엔진 Pug  (이전에는 Jade라는 이름을 사용했었음)
+```javascript 
+npm install pug
+```
+
+### 데이터를 받아 웹브라우저에 받은 데이터를 보여주기
+
+JSON형태로 데이터를 보내주면 서버에서는 이를 받아 파일로 저장하고 , 
+
+웹브라우저를 통해 사용자가 접속을 하면 저장된 데이터를 불러올 수 있다. 
+
+그러기위해서는 HTTP 요청을 통해 들어오는 body를 파싱하기 위해 body-parser 모듈 설치
+``` javascript
+npm install body-parser
+```
+
+POST요청을 하기 위해서 전송할 데이터를 JSON 형태로 만든다.
+
+JSON형태로 만들기 위해서 ArduinoJson 라이브러리 필요하다
+``` javascript
+Arduino IDE 상단의 스케치 -> 라이브러리 포함하기 -> 라이브러리 관리 -> ArduinoJson 검색 -> 최신 Stable버전 다운로드
+```
+
 # 참고
 센서 등 값을 데이터베이스에 저장하는 방법 : https://stackoverrun.com/ko/q/12535311
 
+POST요청하기위해 JSON형태로 만드는 코드 예시 : http://www.hardcopyworld.com/ngine/aduino/index.php/archives/3343
 
 
 
