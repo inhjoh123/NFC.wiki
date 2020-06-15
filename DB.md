@@ -124,6 +124,14 @@ JSON형태로 만들기 위해서 ArduinoJson 라이브러리 필요하다
 Arduino IDE 상단의 스케치 -> 라이브러리 포함하기 -> 라이브러리 관리 -> ArduinoJson 검색 -> 최신 Stable버전 다운로드
 ```
 
+### Rest서버 API SERVER 폴더 구조 및 테이블 구조
+```javascript
+--node_modules : npm에서 설치되는 모듈들 폴더 
+--routes : URI 입력에 따라 페이지 분기를 위한 폴더
+--index.js : URI 입력에 따라 MS-SQL 쿼리 후 결과를 JSON으로 리턴하는 express 모듈 구현 파일
+--main.js : 웹서버 구동을 위한 접속 대기 처리 및 express 모듈 선언 파일
+--package.json : 설치되어 있는 npm 모듈들의 정보를 저장해둔 파일
+```
 # 참고
 센서 등 값을 데이터베이스에 저장하는 방법 : https://stackoverrun.com/ko/q/12535311	
 
