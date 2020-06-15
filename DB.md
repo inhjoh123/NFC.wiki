@@ -140,6 +140,8 @@ Arduino IDE 상단의 스케치 -> 라이브러리 포함하기 -> 라이브러�
 REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기 위해 REST의 필요성이 증대 되었다.
 ```
 # 진행부분
+동적 웹에 python/flask가 적합한 것 같아 nodejs보다 python/flask를 사용하기 함 !
+
 * 라즈베리파이 apache2, php 설치 완료, 확인 완료
 * 라즈베리파이 maria database(mysql) 설치 완료 , 확인 완료
 * 윈도우에서 라즈베리파이 안 db접속 응용 프로그램 설치 완료, 확인 완료
@@ -149,7 +151,6 @@ REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기
 * rest-flask 서버 시도 중
 * flask 아파치 연동 시도 중
 
-동적 웹에 python/flask가 적합한 것 같아 nodejs보다 python/flask를 사용하기 함 !
 
 # 참고
 센서 등 값을 데이터베이스에 저장하는 방법 : https://stackoverrun.com/ko/q/12535311	
