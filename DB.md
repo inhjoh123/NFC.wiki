@@ -124,6 +124,7 @@ JSON형태로 만들기 위해서 ArduinoJson 라이브러리 필요하다
 Arduino IDE 상단의 스케치 -> 라이브러리 포함하기 -> 라이브러리 관리 -> ArduinoJson 검색 -> 최신 Stable버전 다운로드
 ```
 
+
 ### Rest서버 API SERVER 폴더 구조 및 테이블 구조
 ```javascript
 --node_modules : npm에서 설치되는 모듈들 폴더 
@@ -131,7 +132,22 @@ Arduino IDE 상단의 스케치 -> 라이브러리 포함하기 -> 라이브러�
 --index.js : URI 입력에 따라 MS-SQL 쿼리 후 결과를 JSON으로 리턴하는 express 모듈 구현 파일
 --main.js : 웹서버 구동을 위한 접속 대기 처리 및 express 모듈 선언 파일
 --package.json : 설치되어 있는 npm 모듈들의 정보를 저장해둔 파일
+
+* TIP !
+-Restful API : REST 특징을 지키면서 API를 제공하는 것을 의미한다
+어플리케이션 분리 및 통합 , 타양한 클라이언트의 등장이 있으면서, 
+애플리케이션의 복잡도가 증가하면서 애플리케이션을 어떻게 분리하고 통합하느냐가 주요해지면서,
+REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기 위해 REST의 필요성이 증대 되었다.
 ```
+# 진행부분
+* 라즈베리파이 apache2, php 설치 완료, 확인 완료
+* 라즈베리파이 maria database(mysql) 설치 완료 , 확인 완료
+* 윈도우에서 라즈베리파이 안 db접속 응용 프로그램 설치 완료, 확인 완료
+* 외부에서 라즈베리파이 안 db 접속, 조회 완료
+* db - quere 테스트 완료
+* rest 서버 구축 완료, 확인 완료
+* rest-flask 연결 시도 중
+
 # 참고
 센서 등 값을 데이터베이스에 저장하는 방법 : https://stackoverrun.com/ko/q/12535311	
 
