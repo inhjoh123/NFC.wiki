@@ -6,7 +6,13 @@
 ***   
 * ### Flask REST API Server   
   * flask-apahce 연동을 위한 modwsgi설치   
-[mod_wsgi](https://kadak.tistory.com/entry/Flask-on-apache-via-modwsgi)
+[mod_wsgi](https://kadak.tistory.com/entry/Flask-on-apache-via-modwsgi)   
+apt로 설치할 경우    
+https://proni.tistory.com/entry/%F0%9F%90%A7-Ubuntu-wsgi%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-Apache-httpd-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0-Flask   
+apache2-dev설치로 apxs 생성하고   
+경로 확인 해서  make 에러 해결   
+sudo 로 install에러 해결   
+sudo make install 로 mod_wsgi.so 생성 확인   
 ***   
 
 * ### 파이썬 flask 설치 및 접속 테스트   
