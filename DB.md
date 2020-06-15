@@ -147,10 +147,9 @@ REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기
 * db - quere 테스트 완료
 * rest 서버 구축 완료, 확인 완료
 * rest-flask 서버 시도 중
+* flask 아파치 연동 시도 중
 
-react 네이티브할 때 nodejs를 사용했어서 rest서버 열 때 nodejs 이어서 사용하려고 했지만
-
-조금 더 간단하고 자료확인하기에 편리한 python으로 열기위해 flask를 하기로 했다!
+동적 웹에 python/flask가 적합한 것 같아 nodejs보다 python/flask를 사용하기 함 !
 
 # 참고
 센서 등 값을 데이터베이스에 저장하는 방법 : https://stackoverrun.com/ko/q/12535311	
