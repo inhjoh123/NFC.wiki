@@ -275,12 +275,12 @@ _onTagDiscovered = tag => {
 ### 5.
 - 테스트 상황
 #### <a href="https://github.com/inhjoh123/NFC/blob/master/Nfc%20module%20test/0610.md">테스트 1(06/10)</a>
-       Ndef 포맷의 Message로 변환하는것 까진 완료.<br/>
-       하지만 requestNdefWrite()메서드를  사용해보지 않아서 제대로 작성된건진 확인 안됨.<br/>
+       Ndef 포맷의 Message로 변환하는것 까진 완료.
+       하지만 requestNdefWrite()메서드를  사용해보지 않아서 제대로 작성된건진 확인 안됨.
        모듈오면 테스트
 
 #### <a href="https://github.com/inhjoh123/NFC/blob/master/Nfc%20module%20test/Rest.md">테스트 2(06/11)</a>
-       Axios 모듈을 사용하여 상용 REST 서버로부터 json 데이터를 파싱하는 테스트 진행 완료.<br/>
+       Axios 모듈을 사용하여 상용 REST 서버로부터 json 데이터를 파싱하는 테스트 진행 완료.
        실제 동작을 확인하기 위해선, 프로젝트에서 직접 flask로 Rest서버를 구축하여 데이터 파싱을 테스트 해봐야 한다. 
 
 - 이후에 할 것
