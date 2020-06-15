@@ -274,19 +274,19 @@ _onTagDiscovered = tag => {
 
 ### 5.
 - 테스트 상황
-#### <a href="https://github.com/inhjoh123/NFC/blob/master/Nfc%20module%20test/0610.md">테스트 1</a>
+#### <a href="https://github.com/inhjoh123/NFC/blob/master/Nfc%20module%20test/0610.md">테스트 1(06/10)</a>
        Ndef 포맷의 Message로 변환하는것 까진 완료.<br/>
        하지만 requestNdefWrite()메서드를  사용해보지 않아서 제대로 작성된건진 확인 안됨.<br/>
        모듈오면 테스트
 
-- 이후에 할 것.
-	
-	1번은 네트워크를 통해 스마트폰의 앱과 서버가 통신하기 위해서 네트워크 통신을테스트
+#### <a href="https://github.com/inhjoh123/NFC/blob/master/Nfc%20module%20test/Rest.md">테스트 2(06/11)</a>
+       Axios 모듈을 사용하여 상용 REST 서버로부터 json 데이터를 파싱하는 테스트 진행 완료.<br/>
+       실제 동작을 확인하기 위해선, 프로젝트에서 직접 flask로 Rest서버를 구축하여 데이터 파싱을 테스트 해봐야 한다. 
 
+- 이후에 할 것
+	1번은 Rest서버 구축후 어플과 테스트
 	6~7번까진 NFC 모듈이 와야 아두이노로 테스트 가능.
-
 	그냥 간단하게 BT를 통해 홈서버와 데이터를 주고받는것 테스트
-
 
 ### 6. 출처 : <a href="https://github.com/whitedogg13/react-native-nfc-manager/commit/560abfcc858aeb59d381f977cc31f60163dcbc2c">react-native-nfc-manager 공식 github </a>
 
