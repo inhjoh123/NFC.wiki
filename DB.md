@@ -126,7 +126,6 @@ Arduino IDE 상단의 스케치 -> 라이브러리 포함하기 -> 라이브러�
 
 # 참고
 센서 등 값을 데이터베이스에 저장하는 방법 : https://stackoverrun.com/ko/q/12535311
-
 POST요청하기위해 JSON형태로 만드는 코드 예시 : http://www.hardcopyworld.com/ngine/aduino/index.php/archives/3343
 
 
