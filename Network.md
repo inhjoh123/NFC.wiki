@@ -4,8 +4,7 @@
 * **[URL? ULI?](https://rekt77.tistory.com/104?category=825845)**
     
 ***   
-* ### 파이썬 REST API Server       
-  * [   
+* ### Flask REST API Server
 ***   
 
 * ### 파이썬 flask 설치 및 접속 테스트   
