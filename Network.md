@@ -13,7 +13,16 @@ apache2-dev설치로 apxs 생성하고
 경로 확인 해서  make 에러 해결   
 sudo 로 install에러 해결   
 sudo make install 로 mod_wsgi.so 생성 확인     
-[우분투 httpd.conf 경로찾기](https://webdir.tistory.com/196)
+[우분투 httpd.conf 경로찾기](https://webdir.tistory.com/196)   
+```
+pi@raspberrypi:/etc/apache2 $ ls
+apache2.conf    conf-enabled  magic           mods-enabled  sites-available
+conf-available  envvars       mods-available  ports.conf    sites-enabled
+
+```      
+ * 기본 설정파일로, 다른 배포판에서 httpd.conf를 기본 설정파일로 사용하고 있는데 우분투에서는 apache2.conf를 사용한다.
+
+출처: https://webdir.tistory.com/196 [WEBDIR] 
 ***   
 
 * ### 파이썬 flask 설치 및 접속 테스트   
