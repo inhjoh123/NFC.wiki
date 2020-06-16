@@ -22,8 +22,13 @@ conf-available  envvars       mods-available  ports.conf    sites-enabled
 ```      
  * 기본 설정파일로, 다른 배포판에서 httpd.conf를 기본 설정파일로 사용하고 있는데 우분투에서는 apache2.conf를 사용한다.
 
-출처: https://webdir.tistory.com/196 [WEBDIR] 
-***   
+출처: https://webdir.tistory.com/196 [WEBDIR]    
+
+pi@raspberrypi:/usr/lib/apache2/modules $ mod_wsgi.so 경로
+
+
+*** 
+  
 
 * ### 파이썬 flask 설치 및 접속 테스트   
    $python --version   파이썬 버전 확인하고
