@@ -12,7 +12,8 @@ https://proni.tistory.com/entry/%F0%9F%90%A7-Ubuntu-wsgi%EB%A5%BC-%EC%9D%B4%EC%9
 apache2-dev설치로 apxs 생성하고   
 경로 확인 해서  make 에러 해결   
 sudo 로 install에러 해결   
-sudo make install 로 mod_wsgi.so 생성 확인   
+sudo make install 로 mod_wsgi.so 생성 확인     
+[우분투 httpd.conf 경로찾기](https://webdir.tistory.com/196)
 ***   
 
 * ### 파이썬 flask 설치 및 접속 테스트   
