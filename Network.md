@@ -25,7 +25,7 @@ conf-available  envvars       mods-available  ports.conf    sites-enabled
 출처: https://webdir.tistory.com/196 [WEBDIR]    
 
 pi@raspberrypi:/usr/lib/apache2/modules $ mod_wsgi.so 경로
-
+   https://blog.d0ngd0nge.xyz/python_flask_install/
 
 *** 
   
