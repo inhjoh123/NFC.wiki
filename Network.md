@@ -30,7 +30,11 @@ pi@raspberrypi:/usr/lib/apache2/modules $
 backups  cache  lib  local  lock  log  mail  opt  run  spool  swap  tmp  www   
 pi@raspberrypi://var $   
    
-* [apache2 루트 디렉토리 변경하기](https://zzaps.tistory.com/242)
+* [apache2 루트 디렉토리 변경하기](https://zzaps.tistory.com/242)   
+ `pi@raspberrypi:/home/pi $ sudo /etc/init.d/apache2 restart   
+[ ok ] Restarting apache2 (via systemctl): apache2.service.   
+pi@raspberrypi:/home/pi $   
+`
 *** 
   
 
