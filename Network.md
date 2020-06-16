@@ -20,16 +20,17 @@ apache2.conf    conf-enabled  magic           mods-enabled  sites-available
 conf-available  envvars       mods-available  ports.conf    sites-enabled
 
 ```      
- * 기본 설정파일로, 다른 배포판에서 httpd.conf를 기본 설정파일로 사용하고 있는데 우분투에서는 apache2.conf를 사용한다.
-출처: https://webdir.tistory.com/196 [WEBDIR]    
+ * 기본 설정파일로, 다른 배포판에서 httpd.conf를 기본 설정파일로 사용하고 있는데 우분투에서는 apache2.conf를 사용한다.   
 
-pi@raspberrypi:/usr/lib/apache2/modules $ mod_wsgi.so 경로
-   https://blog.d0ngd0nge.xyz/python_flask_install/
-
-   pi@raspberrypi://var $ ls
-backups  cache  lib  local  lock  log  mail  opt  run  spool  swap  tmp  www
-pi@raspberrypi://var $
-
+pi@raspberrypi:/usr/lib/apache2/modules $   
+    **mod_wsgi.so 경로**   
+   https://blog.d0ngd0nge.xyz/python_flask_install/   
+   
+   pi@raspberrypi://var $ ls   
+backups  cache  lib  local  lock  log  mail  opt  run  spool  swap  tmp  www   
+pi@raspberrypi://var $   
+   
+* [apache2 루트 디렉토리 변경하기](https://zzaps.tistory.com/242)
 *** 
   
 
