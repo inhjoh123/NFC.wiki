@@ -83,46 +83,48 @@ sudo service mysql restart //변경 후 다시 시작
 세션열기하면 실행됨
 
 # 라즈베리파이 REST 서버 구축
+1) django 설치 준비
 ```javascript
-//Nodejs 설치
-curl -sL https://deb.nodesource.com/setup_12.x | sudo -D bash - //12.x버전들 설치
+//가상환경에서 django 설치 python 버전 3.x 이어야 함.
+python --version // python 버전이 뜸
+sudo ln -sh /usr/bin/python3.7 /usr/bin/python //python3.x버전이 있는 경로설정 3.x를 옮길 python파일 경로
+python --version // 버전확인
+```
+2) django설치
+```javascript
+pip install django
+django-admin startproject TEST //TEST는 자신이 사용하고싶은 프로젝트 이름
+//ls하면 manage.py 와 TEST가 나타남
+ptyhon manage.py runserver // 127.0.0.1:8000에서 서버가 돌아가는 것을 의미(=localhost:8000)
+//페이지 접속 완료
 
-sudo apt-get install -y nodejs 
-//12버전이 정상적으로 설치되었는지 확인
-node -v
-npm -v
---------
-`npm install express` // 웹 개발 프레임워크 설치
-sudo npm install -g json-server //json 설치
+```
+3) admin 계정 만들기
+```javascript
+python manage.py createsuperuser //admin에 대한 계정 정보 입력, 
+127.0.0.1:8000/admin/ //admin 페이지접근. 설정했던 정보를 입력하면 된다.
 
-json-server db.json 
-// \{^_^} hi!/ 라는 메세지 뜨면 성공. . 아래에 나오는 포트로 접속.
-// 서버에 접속이되면 JSON Server 라며 창이뜨고 터미널에도 GET으로 표시가 된다.
-// 동시에 두개 띄우고싶다면 포트를 다르게 해서 띄울것.
+//admin페이지를 통해서 테이블에 저장된 값들을 확인할 수 있고, 직접 데이터를 추가할 수도 있다.
 ```
 
-Node.js의 대표적인 템플릿 엔진 Pug  (이전에는 Jade라는 이름을 사용했었음)
-```javascript 
-npm install pug
+4) postgreSQL 설정 (django연결해서 사용할 수 있는 DB)
+```javascript
+create database django_test; //새로운 데이터베이스 생성
+
+create user root with password 'password'; // root는 유저이름, ''안에는 자신이 설정하고싶은 정보
+alter role root client_encoding to 'utf-8';
+//ALTER ROLE
+alter role root set timezone to 'Asia/Seoul';
+//ALTER ROLE
+grant all privileges on database django_test to root;
+//GRANT  . 설정완료
 ```
+설정 참고 https://doorbw.tistory.com/183?category=711722
 
-### 데이터를 받아 웹브라우저에 받은 데이터를 보여주기
 
-JSON형태로 데이터를 보내주면 서버에서는 이를 받아 파일로 저장하고 , 
 
-웹브라우저를 통해 사용자가 접속을 하면 저장된 데이터를 불러올 수 있다. 
 
-그러기위해서는 HTTP 요청을 통해 들어오는 body를 파싱하기 위해 body-parser 모듈 설치
-``` javascript
-npm install body-parser
-```
 
-POST요청을 하기 위해서 전송할 데이터를 JSON 형태로 만든다.
-
-JSON형태로 만들기 위해서 ArduinoJson 라이브러리 필요하다
-``` javascript
-Arduino IDE 상단의 스케치 -> 라이브러리 포함하기 -> 라이브러리 관리 -> ArduinoJson 검색 -> 최신 Stable버전 다운로드
-```
 
 
 ### Rest서버 API SERVER 폴더 구조 및 테이블 구조
@@ -152,6 +154,7 @@ REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기
 * flask 아파치 연동 시도 중 - python 버전 오류. 확인해봐야함.
 
 ```javascript
+flask / django를 사용하지않고 php-web으로 설치하는 방법, 개념
 웹 브라우저 <-> 웹서버(아파치) <-> php <-> db(mysql)
 * 웹브라주어가 웹서버에 요청 가능, 웹서버가 먼저 브라우저에게 요청불가능
 * 웹서버에 html로 들어오는건 처리가능, php로 들어오는건 처리불가능
