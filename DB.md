@@ -139,13 +139,13 @@ WSGIScriptAlias /home/pi/TEST/TEST/wsgi.py
 
 sudo service apache2 restart //재시작 apache url에 http://localhost 하면 django 기본 페이지로 표시가 됨.
 //하지만 난 service apache2 restart에서 오류가 났다....
+```
 
-//apache2-django 연결 에러 참고
+* apache2-django 연결 에러 참고
 https://qerogram.tistory.com/entry/6-Django%EC%99%80-Apache2-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0-in-%EB%9D%BC%EC%A6%88%EB%B2%A0%EB%A6%AC%ED%8C%8C%EC%9D%B43
 
-//apache2-django 연결 에러 참고2
+* apache2-django 연결 에러 참고2
 https://kis6473.tistory.com/52
-```
 
 * apache2-mpm-workder 오류
 ```javascript
@@ -200,7 +200,7 @@ alter role root set timezone to 'Asia/Seoul';
 grant all privileges on database django_test to root;
 //GRANT  . 설정완료
 ```
-설정 참고 https://doorbw.tistory.com/183?category=711722
+* 설정 참고 https://doorbw.tistory.com/183?category=711722
 
 
 
