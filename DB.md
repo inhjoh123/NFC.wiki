@@ -81,7 +81,7 @@ sudo service mysql restart //변경 후 다시 시작
 
 윈도우에서 heidi SQL 실행 . 새로운 세션을 만들고 ip, root계정 비밀번호 입력 후 저장.
 세션열기하면 실행됨
-
+참고: https://blog.dalso.org/it/1917
 ### 라즈베리파이 django - apache2 연동
 1) apache2-django
 
