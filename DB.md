@@ -82,24 +82,105 @@ sudo service mysql restart //변경 후 다시 시작
 윈도우에서 heidi SQL 실행 . 새로운 세션을 만들고 ip, root계정 비밀번호 입력 후 저장.
 세션열기하면 실행됨
 
-# 라즈베리파이 REST 서버 구축
-1) django 설치 준비
+### 라즈베리파이 django - apache2 연동
+1) apache2-django
+
 ```javascript
+//apache2, python 가상환경 확인
+
+sudo apt-get update -y
+sudo apt-get upgrade -y
+sudo apt-get autoremove //쓸모없는 메모리 지우고 싶을때
+
+//python 가상환경
+
+python3 --version //버전확인
 //가상환경에서 django 설치 python 버전 3.x 이어야 함.
 python --version // python 버전이 뜸
 sudo ln -sh /usr/bin/python3.7 /usr/bin/python //python3.x버전이 있는 경로설정 3.x를 옮길 python파일 경로
 python --version // 버전확인
-```
-2) django설치
-```javascript
-pip install django
-django-admin startproject TEST //TEST는 자신이 사용하고싶은 프로젝트 이름
-//ls하면 manage.py 와 TEST가 나타남
-ptyhon manage.py runserver // 127.0.0.1:8000에서 서버가 돌아가는 것을 의미(=localhost:8000)
-//페이지 접속 완료
 
+//가상환경 설치
+
+sudo pip3 install virtualenv //가상환경 설치
+mkdir TEST // 응용프로그램의 부모디렉토리, 홈 디렉토리에서 만들어야한다.
+cd /TEST
+virtualenv vevn // TEST안에서 실행, 새 디렉토리 아래에 가상환경 생성
+
+//가상환경 실행
+
+source venv/bin/activate // 새 디렉토리안에서 생성한 가상환경을 실행.
+
+//가상환경에서 django 설치
+
+pip install django //TEST에서 해야함
+django-admin.py startproject TEST
+
+//apache2 설치
+
+daactivate //가상환경에서 나오기
+sudo apt-get install apache2 -y //아파치설치, 위에서 했다면 생략가능
+//설치되면 http://localhost 로 들어가서 아파치 기본화면 확인
+
+//django페이지와 연동하기위한 추가 패키지 설치
+
+sudo apt-get install apache-dev -y
+sudo apt-get install apache2-mpm-workder -y //여기서 오류가 났었음. 오류난다면 아래 참고글 확인!
+sudo apt-get install libapache2-mod-wsgi-py3
 ```
-3) admin 계정 만들기
+//wsgi사용하여 django-apache구성
+
+vim /etc/apache2/sites-available/000/dafault.conf //파일로 들어가서 내용 추가할것임
+//맨 아래 첫번째 줄 위에
+WSGIDaemodProcess TEST( python-path=/home/pi/TEST python-home=/home/pi/TEST/venv
+WSGIProcessGroup TEST 
+WSGIScriptAlias /home/pi/TEST/TEST/wsgi.py 
+//자신의 파일들의 경로를 설정해주어야 함.
+
+sudo service apache2 restart //재시작 apache url에 http://localhost 하면 django 기본 페이지로 표시가 됨.
+//하지만 난 service apache2 restart에서 오류가 났다....
+
+//apache2-django 연결 에러 참고
+https://qerogram.tistory.com/entry/6-Django%EC%99%80-Apache2-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0-in-%EB%9D%BC%EC%A6%88%EB%B2%A0%EB%A6%AC%ED%8C%8C%EC%9D%B43
+
+//apache2-django 연결 에러 참고2
+https://kis6473.tistory.com/52
+
+
+* apache2-mpm-workder 오류
+```javascript
+//아파치서버에는 클라이언트에게서 받아들인 요청을 처리하기 위한 모듈이 2가지(prefork, worker)가 있음.
+1) prefork
+* 하나의 자식프로세스가 1개의 쓰레드를 가진다.
+* 자식프로세스를 1024까지 늘일 수 있다.
+* 프로세스 생성구조이므로 worker보다 메모리를 많이 사용한다
+* 프로세스간 메모리 직접 공유 하지 않는다. 메모리공간이 독립적이다.
+* 디버깅이 빈약한 플랫폼에서 쉬운 디버깅 가능
+* 안전하지 않은 제 3자가 만든 모듈 사용 가능
+
+2) worker
+* 자식프로세스들이 여러가지의 쓰레드를 가진다. 각 쓰레드를 한번에 한 연결을 담당한다.
+* prefork보다 메모리사용량이 적다. 그래서 통신량이 많은 서버에 적절하다(= 동시접속자가 많은 사이트에 적합)
+* 쓰레드간 메모리를 공유하기 때문에 리소스 경합을 주의해야한다. 
+
+//동접자 수가 많거나 확장성이 필요한 사이트는 worker 사용
+//안전성 , 호환성이 필요한 사이트는 prefork 사용
+//prefork는 하나의 자식프로세스가 하나의 스레드를 갖는 구조여서 '한 클라이언트가 맺은 접속이 완전히 끝나지 않는 한 스레드(or 프로세스)가 죽지 않는다'
+
+모듈을 바꿔야한다면
+apachectl -V | grep -i mpm //server MPM : prefork //자신의 apache2가 사용하고 있는 mpm모듈을 확인할 수 있음
+ls -l /etc/apache2/mods-availabel/mpm* //사용가능한 mpm모듈 확인
+ls -l /etc/apache2/mods-enabled/mpm* //현재 사용중으로 설정된 mpm 모듈 확인
+a2dismod mpm_prefork // prefork 모듈 사용안함으로 설정 (worker를 사용안함으로 하려면 mpm_worker)
+a2enmod mpm_worker //worker 모듈 사용함으로 설정 바꾸려면 뒤에 바꿔서
+service apache2 restart // 아파치 재시작
+apachectl -V | grep -i mpm //mpm모듈 확인
+```
+
+
+
+
+2) admin 계정 만들기
 ```javascript
 python manage.py createsuperuser //admin에 대한 계정 정보 입력, 
 127.0.0.1:8000/admin/ //admin 페이지접근. 설정했던 정보를 입력하면 된다.
@@ -107,7 +188,7 @@ python manage.py createsuperuser //admin에 대한 계정 정보 입력,
 //admin페이지를 통해서 테이블에 저장된 값들을 확인할 수 있고, 직접 데이터를 추가할 수도 있다.
 ```
 
-4) postgreSQL 설정 (django연결해서 사용할 수 있는 DB)
+3) postgreSQL 설정 (django연결해서 사용할 수 있는 DB)
 ```javascript
 create database django_test; //새로운 데이터베이스 생성
 
@@ -120,9 +201,6 @@ grant all privileges on database django_test to root;
 //GRANT  . 설정완료
 ```
 설정 참고 https://doorbw.tistory.com/183?category=711722
-
-
-
 
 
 
@@ -142,19 +220,30 @@ grant all privileges on database django_test to root;
 REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기 위해 REST의 필요성이 증대 되었다.
 ```
 # 진행부분
-동적 웹에 python/flask가 적합한 것 같아 nodejs보다 python/flask를 사용하기 함 !
-
-* 라즈베리파이 apache2, php 설치 완료, 확인 완료
-* 라즈베리파이 maria database(mysql) 설치 완료 , 확인 완료
-* 윈도우에서 라즈베리파이 안 db접속 응용 프로그램 설치 완료, 확인 완료
-* 외부에서 라즈베리파이 안 db 접속, 조회 완료
-* db - quere 테스트 완료
-* rest 서버 구축 완료, 확인 완료
-* rest-flask 서버 시도 중
-* flask 아파치 연동 시도 중 - python 버전 오류. 확인해봐야함.
-
 ```javascript
-flask / django를 사용하지않고 php-web으로 설치하는 방법, 개념
+//완료
+ 라즈베리파이 apache2, php 설치 완료, 확인 완료
+ 라즈베리파이 maria database(mysql) 설치 완료 , 확인 완료
+ 윈도우에서 라즈베리파이 안 db접속 응용 프로그램 설치 완료, 확인 완료
+ 외부에서 라즈베리파이 안 db 접속, 조회 완료
+ db - quere 테스트 완료
+ rest 서버 구축 완료
+ django 테스트 완료
+ django - db(postreSQL) 연동 완료
+
+
+//시도 중
+ rest-flask / django 서버 시도 중
+
+
+//오류로 인한 보류
+ django - apache2 연동 오류 
+ flask 아파치 연동 시도 중 - 오류
+```
+
+* flask / django를 사용하지않고 php-web으로 설치하는 방법, 개념
+```javascript
+
 웹 브라우저 <-> 웹서버(아파치) <-> php <-> db(mysql)
 * 웹브라우저가 웹서버에 요청 가능, 웹서버가 먼저 브라우저에게 요청불가능
 * 웹서버에 html로 들어오는건 처리가능, php로 들어오는건 처리불가능
