@@ -77,7 +77,7 @@ flush privileges;
 sudo service mysql restart //변경 후 다시 시작
 ```
 
-## 접속테스트
+## Mysql 윈도우에서 라즈베리파이 DB 접속테스트
 
 윈도우에서 heidi SQL 실행 . 새로운 세션을 만들고 ip, root계정 비밀번호 입력 후 저장.
 세션열기하면 실행됨
@@ -261,9 +261,16 @@ REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기
 
 POST요청하기위해 JSON형태로 만드는 코드 예시 : http://www.hardcopyworld.com/ngine/aduino/index.php/archives/3343
 
+db-quere 연결 :
+https://velog.io/@wimes/node.js-REST-API-%EC%84%9C%EB%B2%84-%EB%A7%8C%EB%93%A4%EA%B8%B0-6.-DB-Sync-yhk4195rhi
 
+웹소켓 통신 : 
+http://www.hardcopyworld.com/gnuboard5/bbs/board.php?bo_table=lecture_tip&wr_id=1477
+http://www.hardcopyworld.com/ngine/aduino/index.php/archives/3249
 
-
+라즈베리파이에 mysql-python 모듈 설치 :
+https://motolies.com/457
+https://yurimkoo.github.io/python/2019/09/14/connect-db-with-python.html
 
 
 
