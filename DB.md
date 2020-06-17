@@ -127,7 +127,7 @@ sudo apt-get install apache2 -y //아파치설치, 위에서 했다면 생략가
 sudo apt-get install apache-dev -y
 sudo apt-get install apache2-mpm-workder -y //여기서 오류가 났었음. 오류난다면 아래 참고글 확인!
 sudo apt-get install libapache2-mod-wsgi-py3
-```
+
 //wsgi사용하여 django-apache구성
 
 vim /etc/apache2/sites-available/000/dafault.conf //파일로 들어가서 내용 추가할것임
@@ -145,7 +145,7 @@ https://qerogram.tistory.com/entry/6-Django%EC%99%80-Apache2-%EC%97%B0%EB%8F%99%
 
 //apache2-django 연결 에러 참고2
 https://kis6473.tistory.com/52
-
+```
 
 * apache2-mpm-workder 오류
 ```javascript
