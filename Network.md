@@ -39,7 +39,8 @@ pi@raspberrypi:/home/pi $
 * apache2 오류가 계속해서 발생해 삭제하고 재설치를 했는데 필요한 .conf 파일이 생성되지 않았다. 
 다시 purge로 삭제후 재설치 하고 sudo service apache2 restart
    라즈베리파이 웹브라우저에서 http://localhost에서 Apache2 Debian Default Page가 나오는 것을 확이하였다.   
-[도움이 된 블로그](https://answerofgod.tistory.com/entry/apache-%EC%98%A4%EB%A5%98)
+[도움이 된 블로그](https://answerofgod.tistory.com/entry/apache-%EC%98%A4%EB%A5%98)   
+* 리눅스에서 root가 아닌 일반계정으로 apache 관리하려면   
 *** 
      
    
