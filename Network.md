@@ -43,7 +43,9 @@ pi@raspberrypi:/home/pi $
 * //리눅스에서 root가 아닌 일반계정으로 apache 관리하려면?      
 * [curl](https://m.blog.naver.com/PostView.nhn?blogId=wideeyed&logNo=221350638501&proxyReferer=https:%2F%2Fwww.google.com%2F)   
 * **[flask rest server apache2](https://medium.com/@thishantha17/build-a-simple-python-rest-api-with-apache2-gunicorn-and-flask-on-ubuntu-18-04-c9d47639139b)!!** 
-
+   
+* flask 400 bad request   
+https://skylit.tistory.com/316
 *** 
 * Apahce2
    
