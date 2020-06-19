@@ -43,11 +43,14 @@ pi@raspberrypi:/home/pi $
 * //리눅스에서 root가 아닌 일반계정으로 apache 관리하려면?      
 
 * **[flask rest server apache2](https://medium.com/@thishantha17/build-a-simple-python-rest-api-with-apache2-gunicorn-and-flask-on-ubuntu-18-04-c9d47639139b)!!** 
+
 *** 
-     
+* Apahce2
    
+apache restart 명령어: sudo /etc/init.d/apache2 restart 혹은 sudo service apache2 restart   
 
-
+***
+   
 * ### 파이썬 flask 설치 및 접속 테스트   
    $python --version   파이썬 버전 확인하고
 
