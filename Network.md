@@ -45,7 +45,8 @@ pi@raspberrypi:/home/pi $
 * **[flask rest server apache2](https://medium.com/@thishantha17/build-a-simple-python-rest-api-with-apache2-gunicorn-and-flask-on-ubuntu-18-04-c9d47639139b)!!** 
    
 * flask 400 bad request   
-https://skylit.tistory.com/316
+https://skylit.tistory.com/316   
+curl -i -H ""Content-Type: application/json"" -X POST -d "{""number"":5}" http://192.168.1.50:8080/getSquare   
 *** 
 * Apahce2
    
