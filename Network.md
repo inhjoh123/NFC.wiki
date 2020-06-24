@@ -43,15 +43,16 @@ pi@raspberrypi:/home/pi $
 다시 purge로 삭제후 재설치 하고 sudo service apache2 restart
    라즈베리파이 웹브라우저에서 http://localhost에서 Apache2 Debian Default Page가 나오는 것을 확인했다.   
 [도움이 된 블로그](https://answerofgod.tistory.com/entry/apache-%EC%98%A4%EB%A5%98)    
-* Apahce2      
-apache restart 명령어: sudo /etc/init.d/apache2 restart 혹은 sudo service apache2 restart   
+* Apahce2 Restart 명령어: sudo /etc/init.d/apache2 restart 혹은 sudo service apache2 restart   
 
 * [curl](https://m.blog.naver.com/PostView.nhn?blogId=wideeyed&logNo=221350638501&proxyReferer=https:%2F%2Fwww.google.com%2F)   
-* **[flask rest server apache2](https://medium.com/@thishantha17/build-a-simple-python-rest-api-with-apache2-gunicorn-and-flask-on-ubuntu-18-04-c9d47639139b): 윈도우10 cmd, In **    
+* **[flask rest server apache2](https://medium.com/@thishantha17/build-a-simple-python-rest-api-with-apache2-gunicorn-and-flask-on-ubuntu-18-04-c9d47639139b): 윈도우10 cmd에서  **     
+*   curl -H "Content-Type: application/json" charset=UTF-8 -X POST -d "{\"number\":\"5\"}" http://192.168.1.50:5000/getSquare    
+
    
 * flask 400 bad request   
 https://skylit.tistory.com/316   
-curl -i -H ""Content-Type: application/json"" -X POST -d "{""number"":5}" http://192.168.1.50:8080/getSquare    
+curl -i -H ""Content-Type: application/json"" -X POST -d "{""number"":5}" http://192.168.1.50:5000/getSquare    
 
 ***    
 
