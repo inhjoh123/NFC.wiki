@@ -73,7 +73,7 @@ dpkg 에러를 해결하기 위해 `sudo apt install -f`, `sudo dpgk --configure
 `pi@raspberrypi:~ $ mysql -V
 mysql  Ver 15.1 Distrib 10.3.22-MariaDB, for debian-linux-gnueabihf (armv8l) using readline 5.2`   
 버전확인이 되는것으로 보아 잘 설치된듯하다.    
-apache2 다시 설치하고 디폴트 페이지도 확이했다. 현재 mysql설치 됐고, apache2 설치된상태다.    
+apache2 다시 설치하고 디폴트 페이지도 확인했다. **_지금까지 FLASK REST server 잘 돌고 있고, 외부접속도 잘 된다. Mysql 설치 됐고, apache2 설치된 상태다._**    
 /var/lib/dpkg/info에 가서 libapache2-mod-wsgi파일들을 확인해보니     
 libapache2-mod-wsgi-py3.list   
 libapache2-mod-wsgi-py3.postrm   
