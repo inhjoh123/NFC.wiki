@@ -99,19 +99,25 @@ libapache2-mod-wsgi.postrm
    $python --version   파이썬 버전 확인하고
 
 파이썬 2에서는 virtualenv라는 외부 패키지를 사용해서 가상 환경을 구성했었는데, 파이썬 3.3 부터는 venv 모듈이 내장되기 때문에 별도 패키지 설치없이 파이썬만 설치되어 있으면 바로 가상 환경 구성 가능
-
+   
+* 가상환경
 ````cd 생성한 프로젝트 디렉터리
 $python3 -m venv .venv
 $ls -al
 .venv 확인하고
 $ . .venv/bin/activate
-(.venv) pi@raspberrypi:~/flask0610 $
+(.venv) pi@raspberrypi:~/flask0610 $    
+````  
+(.venv) 가상환경이 구성된것이다.   
+
+* flask install 
+````
 $pip3 install flask
 (.venv) pi@raspberrypi:~/flask0610 $ flask --version
 Python 3.7.3
 Flask 1.1.2
 Werkzeug 1.0.1
-````
+````   
 확인 
   
 ````from flask import Flask
