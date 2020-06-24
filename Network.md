@@ -54,7 +54,23 @@ pi@raspberrypi:/home/pi $
 
 ***    
 
-* ###    
+* ###  my 라즈베리파이 flask rest server에서 외부 DB접속
+우선,  라즈베리파이에 mysql을 설치하려고 한다.   
+`sudo apt-get install mysql-server mysql-client`   
+mysql- 패키지를 사용할 수 없고, mariadb-패키지가 대체한다고 오류메세지가 떴다.   
+그래서, 일단    `sudo apt-get update`를 실행 한후    `apt-cache search maridb` mariadb패키지를 확인했다.   
+`sudo apt-get install mariadb-server mariadb-client` 를 실행했더니...   
+전에도 문제가 되었던 libapache2-mod-wsgi-py3 sub-process에러가 발생했다.   
+이것이 완전 삭제가 안된것인지, 완전 설치가 안된것인지 알수가 없었다..    
+그래서 일단 `sudo apt-get install libapache2-mod-wsgi-py3`를 실행해 보니 여전히 같은오류가 떴다.   
+이번에는 `sudo apt-get install libapache2-mod-wsgi`를 실행해보니 libapache2-mod-wsgi-py3 이건 지우고 다시 설치한다고 했다.   그러다가 또 같은오류가 났다.    
+dpkg 에러를 해결하기 위해 `sudo apt install -f`, `sudo dpgk --configure -a` 실행했더니 여전히 libapache2-mod-wsgi subprocess 에러가 발생했다. ...   
+/var/lib/dpkg/info 디렉토리에서 `sudo rm libapache2-mod-wsgi.prerm`을 실행하고   
+`sudo apt-get purge apache2-data`를 실행했다. 지워지긴 했으나 dpkg에러는 여전했다. 그래서 /var/www디렉토리에 가서    
+`sudo apt-get purge apache2-data`를 실행했더니 아무에러없이 완전삭제 된듯 하다.    
+    ~디렉토리로 돌아와서 `sudo apt-get install mariadb-server mariadb-client`를 실행해보니 아무에러 없이 already 최신버전으로 잘 있단다..    
+`mysql -V` 대문자V다. 버전확인이 되는것으로 보아 잘 설치된듯하다. 
+
 
 ***
    
