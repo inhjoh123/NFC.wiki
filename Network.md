@@ -69,7 +69,18 @@ dpkg 에러를 해결하기 위해 `sudo apt install -f`, `sudo dpgk --configure
 `sudo apt-get purge apache2-data`를 실행했다. 지워지긴 했으나 dpkg에러는 여전했다. 그래서 /var/www디렉토리에 가서    
 `sudo apt-get purge apache2-data`를 실행했더니 아무에러없이 완전삭제 된듯 하다.    
     ~디렉토리로 돌아와서 `sudo apt-get install mariadb-server mariadb-client`를 실행해보니 아무에러 없이 already 최신버전으로 잘 있단다..    
-`mysql -V` 대문자V다. 버전확인이 되는것으로 보아 잘 설치된듯하다. 
+`mysql -V` 대문자V다. 버전확인이 되는것으로 보아 잘 설치된듯하다.    
+apache2 다시 설치하고 디폴트 페이지도 확이했다. 현재 mysql설치 됐고, apache2 설치된상태다.    
+/var/lib/dpkg/info에 가서 libapache2-mod-wsgi파일들을 확인해보니     
+libapache2-mod-wsgi-py3.list   
+libapache2-mod-wsgi-py3.postrm   
+libapache2-mod-wsgi.conffiles   
+libapache2-mod-wsgi.list   
+libapache2-mod-wsgi.md5sums   
+libapache2-mod-wsgi.postinst   
+libapache2-mod-wsgi.postrm   
+들이 있는데 다시 다 지우고 설치할지 고민해봐야겠다. RESTserver와 apache2를 연동하려면 mod-wsgi가 필요하다고 해서 설치하던중 중간에 문제가 생겨서 잠시 멈춘상태였다. 또 gunicorn도 중간에 에러가 발생했다. 아직 해결하지 못했다.   
+
 
 
 ***
