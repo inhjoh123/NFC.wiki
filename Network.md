@@ -4,6 +4,7 @@
 * **[URL? ULI?](https://rekt77.tistory.com/104?category=825845)**
     
 ***   
+
 * ### Flask REST API Server   
   * flask-apahce 연동을 위한 modwsgi설치   
 [mod_wsgi](https://kadak.tistory.com/entry/Flask-on-apache-via-modwsgi)   
@@ -14,12 +15,14 @@ apache2-dev설치로 apxs 생성하고
 sudo 로 install에러 해결   
 sudo make install 로 mod_wsgi.so 생성 확인     
 [우분투 httpd.conf 경로찾기](https://webdir.tistory.com/196)   
+
 ```
 pi@raspberrypi:/etc/apache2 $ ls
 apache2.conf    conf-enabled  magic           mods-enabled  sites-available
 conf-available  envvars       mods-available  ports.conf    sites-enabled
 
-```      
+```       
+
  * 기본 설정파일로, 다른 배포판에서 httpd.conf를 기본 설정파일로 사용하고 있는데 우분투에서는 apache2.conf를 사용한다.   
    
    
@@ -39,18 +42,20 @@ pi@raspberrypi:/home/pi $
 * apache2 오류가 계속해서 발생해 삭제하고 재설치를 했는데 필요한 .conf 파일이 생성되지 않았다. 
 다시 purge로 삭제후 재설치 하고 sudo service apache2 restart
    라즈베리파이 웹브라우저에서 http://localhost에서 Apache2 Debian Default Page가 나오는 것을 확인했다.   
-[도움이 된 블로그](https://answerofgod.tistory.com/entry/apache-%EC%98%A4%EB%A5%98)   
-* //리눅스에서 root가 아닌 일반계정으로 apache 관리하려면?      
+[도움이 된 블로그](https://answerofgod.tistory.com/entry/apache-%EC%98%A4%EB%A5%98)    
+* Apahce2      
+apache restart 명령어: sudo /etc/init.d/apache2 restart 혹은 sudo service apache2 restart   
+
 * [curl](https://m.blog.naver.com/PostView.nhn?blogId=wideeyed&logNo=221350638501&proxyReferer=https:%2F%2Fwww.google.com%2F)   
-* **[flask rest server apache2](https://medium.com/@thishantha17/build-a-simple-python-rest-api-with-apache2-gunicorn-and-flask-on-ubuntu-18-04-c9d47639139b)!!** 
+* **[flask rest server apache2](https://medium.com/@thishantha17/build-a-simple-python-rest-api-with-apache2-gunicorn-and-flask-on-ubuntu-18-04-c9d47639139b): 윈도우10 cmd, In **    
    
 * flask 400 bad request   
 https://skylit.tistory.com/316   
-curl -i -H ""Content-Type: application/json"" -X POST -d "{""number"":5}" http://192.168.1.50:8080/getSquare   
-*** 
-* Apahce2
-   
-apache restart 명령어: sudo /etc/init.d/apache2 restart 혹은 sudo service apache2 restart   
+curl -i -H ""Content-Type: application/json"" -X POST -d "{""number"":5}" http://192.168.1.50:8080/getSquare    
+
+***    
+
+* ###    
 
 ***
    
