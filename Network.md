@@ -45,12 +45,13 @@ pi@raspberrypi:/home/pi $
 [도움이 된 블로그](https://answerofgod.tistory.com/entry/apache-%EC%98%A4%EB%A5%98)    
 * Apahce2 Restart 명령어: sudo /etc/init.d/apache2 restart 혹은 sudo service apache2 restart   
 
-* [curl](https://m.blog.naver.com/PostView.nhn?blogId=wideeyed&logNo=221350638501&proxyReferer=https:%2F%2Fwww.google.com%2F)   
+* [curl](https://m.blog.naver.com/PostView.nhn?blogId=wideeyed&logNo=221350638501&proxyReferer=https:%2F%2Fwww.google.com%2F)    
+ 
 * **[flask rest server apache2](https://medium.com/@thishantha17/build-a-simple-python-rest-api-with-apache2-gunicorn-and-flask-on-ubuntu-18-04-c9d47639139b):**    
-* 라즈베리파이 flask rest 서버 열어놓고 윈도우10 cmd에서 curl 명령어로 post 확인   
+  * 라즈베리파이 flask rest 서버 열어놓고 윈도우10 cmd에서 curl 명령어로 post 확인   
 -> curl -H "Content-Type: application/json" -X POST -d "{\"number\":5}" http://192.168.1.50:5000/getSquare    
 -> {"answer":25} 확인
-* insomnia실행해서 my 라즈베리파이 주소:포트/getSquare에 {"number":2} josn post하면 오른쪽 source창에 {"answer":4}확인   
+  * insomnia실행해서 my 라즈베리파이 주소:포트/getSquare에 {"number":2} josn post하면 오른쪽 source창에 {"answer":4}확인   
 
 ***    
 
