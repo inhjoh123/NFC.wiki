@@ -1,3 +1,5 @@
+# 프로젝트 스마트폰 어플리케이션 진행상황
+- <a href="https://github.com/inhjoh123/NFC/blob/master/ProjectApplicationV1/ProjectV1.md">Version 1: 기본화면구성, 서버통신 구현</a>
  
  # 개발환경 세팅
 
