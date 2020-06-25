@@ -88,7 +88,7 @@ libapache2-mod-wsgi.postinst
 libapache2-mod-wsgi.postrm   
 들이 있는데 다시 다 지우고 설치할지 고민해봐야겠다. RESTserver와 apache2를 연동하려면 mod-wsgi가 필요하다고 해서 설치하던중 중간에 문제가 생겨서 잠시 멈춘상태였다. 또 gunicorn도 중간에 에러가 발생했다. 아직 해결하지 못했다.   
    
-* **[Flask REST API SQLAlchemy mariaDB](https://stackoverflow.com/questions/16903646/mysql-mariadb-connection-error-with-sqlalchemy)**   
+  
 
 
 
