@@ -107,7 +107,11 @@ ALTER TABLE MEMBER change phone phone VARCHAR(14);
 
 
 //컬럼명 바꾸기
-ALTER TABLE ‘테이블명’ CHANGE ‘컬럼명’ ‘컬럼명’ 자료형
+ALTER TABLE ‘테이블명’ CHANGE ‘기존컬럼명’ ‘변경할컬럼명’ 자료형
+
+
+//컬럼삭제
+ALTER TABLE 테이블명 DROP COLUMN 컬럼명;
 
 //TABLE 생성
 CREATE TABLE ‘이름’ (
