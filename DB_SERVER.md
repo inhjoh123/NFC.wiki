@@ -272,8 +272,8 @@ sudo mkdir static templates
 ls // static templates 확인
 sudo virtualenv '가상환경이름'
 
-sudo nano init.py
-//init.py내용
+sudo nano app.py
+//app.py내용
 from flask import Flask
 app=Flask(__name__)
 @app route('/')
@@ -291,7 +291,7 @@ import flask
 //아무것도 안뜸
 exit()
 
-python3 init.py //서버 열림 웹 브라우저창에 localhost:5000 하면 접속완료. ctrl+c 서버 나가기.
+python3 app.py //서버 열림 웹 브라우저창에 localhost:5000 하면 접속완료. ctrl+c 서버 나가기.
 
 아파치-플라스크 연결
 sudo apt-get install libapache2-mod-wsgi-py3
@@ -309,12 +309,12 @@ sudo nano app.wsgi
 <app wsgi>
 import sys
 sys.path.imsert(0, "/var/www/html/'파일명')
-from init import app as application
+from app import app as application
 //저장
 
 sudo service apache2 reload //localhost 실행 ! 5000포트 안쳐도 메세지 뜸
 
-sudo nano init.py //수정
+sudo nano app.py //수정
 //맨 아래줄에 있는
 if __name__=='__main__': app run() //주석처리
 //추가
@@ -325,7 +325,7 @@ def done()
 
 localhost/done //웹 브라우저창 ! 
 //not found가 나온다면
-init.py 수정
+app.py 수정
 //맨 뒷줄 추가
 activate_this_file ='var/www/html/'파일명'/venv/bin/activate_this.py
 with open(activate_this_file)
@@ -333,7 +333,52 @@ as_file:exec(_file.read(),dict(__file__ = activate_this_file))
 //저장
 
 sudo serice apache2 reload
-localhost/done //아ㅏ done에 썻던 내용뜸
+localhost/done //아까 done에 썻던 내용뜸
+
+//flask get-post 요청
+templates 폴더 안에 post.html 생성
+//post.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Post</title>
+</head>
+<body> //client에서 server로 보내는 정보를 담는 바구니
+   <form action="/post" method="post"> //action이란 form의 정보들이 도착하는 목적지 127.0.0.1:5000/post 이런식!
+      <p>test : <input type="text" name="test"</p> //type을 text로 정함. type뒤에 name을 무조건 지정해두어야 서버에서 name을 이용해서 정보를 받을 수 있음!
+      <input type="submit" value="정보 넘기기">
+      //submit => 'form안에서 작성한 내용들을 통째로 서버에 보내주겠다' value는 버튼에 들어갈 텍스트, 지정안하면 자동으로 '제출'이 들어감
+   </form>
+</body>
+</html>
+
+
+//app.py수정
+from flask import Flask, render_template, request //render_template와 request 모듈 import
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'hello world!'
+
+@app.route('/test')
+def test():
+    return render_template('post.html') //render_template를 이용해서 'post.html'을 불러옴
+
+@app.route('/post', method=['POST']) //POST선언 , 선언해주지않는다면 client에서 form의 정보를 보내도 서버에서 받지 못함.
+def post():
+    value = request.form['test']//input의 name을 받아오는건데, name을 test로 지정해두었기때문에 request.form['test']의 정보를 받아옴.
+    return value//결론적으론 value에 input에 받은 정보가 담아짐. return하기때문에 화면에 보여지는것.
+
+if __name__ =='__main__':
+    app.run()
+//저장
+localhost:5000/test //들어가면 test: 블랭크 , 정보 넘기기 라는 버튼이 생겨있음
+//블랭크안에 정보를 넘겨서 버튼을 누르면 다음화면에 localhost:5000/post 라고 뜨며 넘긴 정보가 나옴!
+
+
 
 
 ```
@@ -368,17 +413,15 @@ REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기
  rest 서버 구축 완료
  django 테스트 완료
  django - db(postreSQL) 연동 완료
-
-
+ flask-apache2 연동완료
+ restapi-flask  연결 성공 
+ django-apahce2 연결 성공 
+ php-apache2 연결 성공
 //시도 중
- rest-flask / django 서버 시도 중
-
 
 //오류로 인한 보류
- django - apache2 연동 오류 
- flask 아파치 연동 시도 중 - 오류
 ```
-
+ 
 * flask / django를 사용하지않고 php-web으로 설치하는 방법, 개념
 ```javascript
 
