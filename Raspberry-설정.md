@@ -6,7 +6,11 @@ sudo apt-get insall fcitx-hangun –y
 sudo apt-get install fonts-nanum fonts-nanum-extra –y
 sudo apt-get install nabi -y
 sudo apt-get install im-config –y
-udo nano /etc/default/keyborad //'gb' -> ‘us’ 변경
+sudo nano /etc/default/keyborad //'gb' -> ‘us’ 변경
+
+sudo reboot
+sudo apt update
+sudo apt upgrade
 ```
 
 ## 파일 매니저 꺼짐 방지
