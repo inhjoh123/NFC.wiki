@@ -82,6 +82,53 @@ sudo service mysql restart //변경 후 다시 시작
 윈도우에서 heidi SQL 실행 . 새로운 세션을 만들고 ip, root계정 비밀번호 입력 후 저장.
 세션열기하면 실행됨
 참고: https://blog.dalso.org/it/1917
+
+## Mysql 문법
+```javascript
+CREATE database ‘이름’;//데이터베이스 생성
+
+DROP database ‘이름’;//데이터베이스 삭제
+
+use ‘데이터 베이스 이름’;//데이터베이스 선택
+
+SHOW database;//데이터베이스 목록보기
+
+SHOW tables;//테이블 목록 보기
+
+DROP table ‘이름’;//테이블 삭제
+
+//TABLE 컬럼 정보 확인
+SHOW columns from ‘테이블이름’;
+SHOW full columns ‘테이블 이름’;
+
+//컬럼 타입 변경
+ALTER TABLE ‘테이블 명’ change ‘컬럼명’ ‘컬럼명’ 새자료형
+ALTER TABLE MEMBER change phone phone VARCHAR(14);
+
+
+//컬럼명 바꾸기
+ALTER TABLE ‘테이블명’ CHANGE ‘컬럼명’ ‘컬럼명’ 자료형
+
+//TABLE 생성
+CREATE TABLE ‘이름’ (
+id int(11) not null auto_increment,
+name varchar(10) not null,
+email varchar(30),
+primary key(id),
+index name_inddex(name(10)) 
+//name 필드를 name_index라는 이름으로 인덱스함
+);
+
+//전화번호 형식 지정. 이것은 data를 넣을 때 '-' 표시를 넣지않아서 01036253648 이런식으로 뜨는걸 후에 '-'넣어서 보는경우임.
+SELECT phone, case LENGTH(phone)
+	when 11 then CONCAT(LEFT(phone,3),'-',MID(phone,4,4),'-',RIGHT(phone,4))
+	when 10 then CONCAT(LEFT(phone,3), '-', MID(phone,4,3),'-',RIGHT(phone,4))
+	END phone
+FROM (SELECT '01088206336' phone UNION ALL SELECT '01088206336') a;
+
+```
+
+
 ### 라즈베리파이 django - apache2 연동
 1) apache2-django
 
