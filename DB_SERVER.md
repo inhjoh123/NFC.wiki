@@ -254,6 +254,93 @@ grant all privileges on database django_test to root;
 * 설정 참고 https://doorbw.tistory.com/183?category=711722
 
 
+### 라즈베리파이 Flask - apache2 연동
+
+```javascript
+sudo apt-get install apache2
+//웹브라우저에서 localhost로 apache 화면 확이
+python3 -V //파이썬 버전 확인 
+//3이 아니라면
+sudo apt-get install python3
+sudo apt-get install python3-pip virtualenv 
+pip3 -V //버전확인
+pip3 list //리스트확인
+cd /var/www/html
+sudo mkdir '파일명'
+cd '파일명'
+sudo mkdir static templates 
+ls // static templates 확인
+sudo virtualenv '가상환경이름'
+
+sudo nano init.py
+//init.py내용
+from flask import Flask
+app=Flask(__name__)
+@app route('/')
+def index():
+      return 'hi'
+if =__name__=='__main__': 
+      app.run()
+//저장
+
+
+. '가상환경이름'/bin/activate
+pip3 list
+python3
+import flask
+//아무것도 안뜸
+exit()
+
+python3 init.py //서버 열림 웹 브라우저창에 localhost:5000 하면 접속완료. ctrl+c 서버 나가기.
+
+아파치-플라스크 연결
+sudo apt-get install libapache2-mod-wsgi-py3
+
+sudo nano /etc/apache2/sites-available/000-default.conf //내용수정
+serveradmin Document root //주석처리
+WSGIScriptAlias / /var/www/html/'파일명'/app.wsgi
+<Directory /var/www/html/'파일명'>
+   Order allow, deny
+   Allow from all
+</Directory> //저장
+
+sudo nano app.wsgi
+//내용
+<app wsgi>
+import sys
+sys.path.imsert(0, "/var/www/html/'파일명')
+from init import app as application
+//저장
+
+sudo service apache2 reload //localhost 실행 ! 5000포트 안쳐도 메세지 뜸
+
+sudo nano init.py //수정
+//맨 아래줄에 있는
+if __name__=='__main__': app run() //주석처리
+//추가
+@app.route('/done')
+def done()
+    return 'we are done setup of flask with papache' //쓰고 싶은 내용 써도돔
+//저장
+
+localhost/done //웹 브라우저창 ! 
+//not found가 나온다면
+init.py 수정
+//맨 뒷줄 추가
+activate_this_file ='var/www/html/'파일명'/venv/bin/activate_this.py
+with open(activate_this_file)
+as_file:exec(_file.read(),dict(__file__ = activate_this_file))
+//저장
+
+sudo serice apache2 reload
+localhost/done //아ㅏ done에 썻던 내용뜸
+
+
+
+
+
+
+
 
 
 ### Rest서버 API SERVER 폴더 구조 및 테이블 구조
