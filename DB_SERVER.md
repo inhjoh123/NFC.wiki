@@ -298,7 +298,7 @@ sudo apt-get install libapache2-mod-wsgi-py3
 
 sudo nano /etc/apache2/sites-available/000-default.conf //내용수정
 serveradmin Document root //주석처리
-WSGIScriptAlias / /var/www/html/'파일명'/app.wsgi
+WSGIScriptAlias / /var/www/html/'파일명'/app.wsgi //추가해주기. 위치는 상관없음
 <Directory /var/www/html/'파일명'>
    Order allow, deny
    Allow from all
