@@ -378,10 +378,36 @@ if __name__ =='__main__':
 localhost:5000/test //들어가면 test: 블랭크 , 정보 넘기기 라는 버튼이 생겨있음
 //블랭크안에 정보를 넘겨서 버튼을 누르면 다음화면에 localhost:5000/post 라고 뜨며 넘긴 정보가 나옴!
 
-
-
-
 ```
+### apache2-php 연결하기 (+phpmyadmin)
+```javascript
+sudo apt-get install apache2
+sudo apt-get install php php-gd mariadb-client mariadb-server php-mysql phpmyadmin
+//phpmyadmin의 데이터베이스 실행 <예>
+//암호 설정, 확인
+//라즈베리 웹 브라우저에서 apache2 확인
+sudo nano /var/www/html/phpinfo.php //php는 대부분 /var/www/html에 생김
+//phpinfo.php 내용
+<?php
+phpinfo();
+?>
+//저장
+
+//라즈베리 웸 브라우저에서 localhost/phpinfo.php //뜨는지 확인
+
+sudo dpkg-reconfigure phpmyadmin 
+//db 다시 설차히겠습니까 ? <예>
+//mysql db접속할 발싱 <tcp/ip>
+//host 이름 <localhost>
+//포트번호 지정 <3306>
+//mysql db이름 <확인>
+//mysql 사용자 이름 <설정하고싶은 이름>
+//mysql 응용 프로그램 비밀번호 <설정하고싶은 비밀번호>
+//설정할 웹 서버 <apache2>
+웹브라우저에 /phpmyadmin 하면 화면이 나오고 로그인 가능.!
+
+
+
 
 
 
