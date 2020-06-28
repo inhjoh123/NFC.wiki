@@ -406,7 +406,7 @@ sudo dpkg-reconfigure phpmyadmin
 //설정할 웹 서버 <apache2>
 웹브라우저에 /phpmyadmin 하면 화면이 나오고 로그인 가능.!
 
-
+```
 
 
 
