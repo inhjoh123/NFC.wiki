@@ -3,4 +3,6 @@ https://github.com/groupgets/LeptonModule/wiki
 lsmod   
 //
    
-lepton getThermal   
+lepton getThermal   https://github.com/groupgets/GetThermal/wiki/Building-for-Raspberry-Pi
+//   
+https://github.com/groupgets/GetThermal   
