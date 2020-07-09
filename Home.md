@@ -33,7 +33,7 @@
 
 * <a href="https://github.com/inhjoh123/NFC/wiki/React-Native">스마트폰 앱(React Native)</a> : 웹뷰방식의 웹앱의 경우엔 스마트폰의 디바이스 장치인 NFC 모듈에 대한 접근을 할 수 없다. 네이티브 앱의 경우 스마트폰 os별로 스위프트 혹은 오브젝트C (ios), 코틀린 혹은 자바(android)를 별도로 학습해야 앱 개발이 가능하지만, 교육과정상 접하지 못했다. 그러므로 자바스크립트 문법을 그대로 사용가능한 리액트 네이티브를 활용하여 크로스플랫폼 앱을 개발하기로 했다. 하지만 실제론 아이폰이 기종별로 NFC 지원여부가 다르기 때문에 실제 프로젝트 개발방향은 안드로이드에 맞춰져서 진행했다.
 
-* <a href="https://github.com/inhjoh123/NFC/wiki/Network">홈서버(PHP)</a> : mysqldb를 관리자 페이지처럼 볼 수 있으면서 관리가 편리한 phpadmin을 사용하려했기에 연결되는 PHP를 사용하였다.<br/> DB와 연동, 파이캠과 열화상카메라의 이미지 저장을 주로 한다. <br/>어플과의 NFC 출입키 인증 확인, 열화상 영상처리를 위한 데이터 통신을 담당한다. 
+* <a href="https://github.com/inhjoh123/NFC/wiki/Network">홈서버(PHP)</a> : mysqldb를 관리자 페이지처럼 볼 수 있으면서 관리가 편리한 phpmyadmin을 사용하려했기에 연결되는 PHP를 사용하였다.<br/> DB와 연동, 파이캠과 열화상카메라의 이미지 저장을 주로 한다. <br/>어플과의 NFC 출입키 인증 확인, 열화상 영상처리를 위한 데이터 통신을 담당한다. 
 
 * <a href="https://github.com/inhjoh123/NFC/wiki/DB">Data Base(mysql)</a> : DB도 어떤 종류를 사용하던 상관없지만, 오픈소스이고, 기본적인 쿼리 문법을 사용하는 mysqlDB를 사용하기로 했다.
 
