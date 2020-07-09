@@ -443,13 +443,8 @@ REST가 떠올랐다. 백엔드 하나로 다양한 디바이스를 대응하기
  restapi-flask  연결 성공 
  django-apahce2 연결 성공 
  php-apache2 연결 성공
-//시도 중
+ phpmyadmin 연결 성공, 외부 연결완료
 
-//오류로 인한 보류
-```
- 
-* flask / django를 사용하지않고 php-web으로 설치하는 방법, 개념
-```javascript
 
 웹 브라우저 <-> 웹서버(아파치) <-> php <-> db(mysql)
 * 웹브라우저가 웹서버에 요청 가능, 웹서버가 먼저 브라우저에게 요청불가능
