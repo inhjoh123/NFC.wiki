@@ -91,4 +91,6 @@ int main(int argc, char **argv)
     return 0;
 }   
 
-```   
+```
+## 라즈베리파이 - 아두이노 블루투스 통신(파이썬코드)
+http://www.hardcopyworld.com/ngine/aduino/index.php/archives/3126
